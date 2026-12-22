@@ -1,0 +1,39 @@
+[gd_scene format=3 uid="uid://bkjm1qsiurfo"]
+
+[ext_resource type="Script" uid="uid://cjc3ajvt1oxjn" path="res://bean.gd" id="1_vf7xh"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_sqdye"]
+size = Vector3(10, 0.5, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_sqdye"]
+size = Vector3(10, 0.5, 10)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_sqdye"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sqdye"]
+
+[node name="Node3D" type="Node3D" unique_id=1363820054]
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=810681688]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=1260473136]
+mesh = SubResource("BoxMesh_sqdye")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=466326565]
+shape = SubResource("BoxShape3D_sqdye")
+
+[node name="Bean" type="CharacterBody3D" parent="." unique_id=2023511985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0)
+script = ExtResource("1_vf7xh")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Bean" unique_id=859407462]
+mesh = SubResource("CapsuleMesh_sqdye")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Bean" unique_id=1006304783]
+shape = SubResource("CapsuleShape3D_sqdye")
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=387087611]
+transform = Transform3D(1, 0, 0, 0, 0.9396926, 0.34202012, 0, -0.34202012, 0.9396926, 0, 4, 8)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1170674249]
+transform = Transform3D(0.64278764, 0, -0.7660445, 0.26200265, 0.9396927, 0.2198463, 0.71984637, -0.34202015, 0.6040228, 0, 4, 8)
